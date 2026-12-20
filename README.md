@@ -1,8 +1,9 @@
 # makefun-boost-x-20261219
 
-Entry for the make.fun Boost X daily bounty: quote posts boosting
-@makefunai's newest posts on X, listed in `POSTS.json` and validated
-by `main.ts`.
+This repository holds one day's entry for the make.fun Boost X bounty:
+a small set of quote posts on X that boost recent @makefunai posts.
+The chosen links live in `POSTS.json`, and `main.ts` checks that the
+list is well formed before the entry is submitted.
 
 [![make.fun · boost-x-daily-20261219-2000](https://make.fun/badge/boost-x-daily-20261219-2000.svg)](https://make.fun/bounty/boost-x-daily-20261219-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261219-2000)
 [![rank](https://make.fun/badge/boost-x-daily-20261219-2000/jink8904/makefun-boost-x-20261219/rank.svg)](https://make.fun/bounty/boost-x-daily-20261219-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261219-2000)
@@ -10,12 +11,14 @@ by `main.ts`.
 
 ## Usage
 
-Requires Node 22.18 or newer. No dependencies and no network access.
+You need Node 22.18 or newer. There is nothing to install and the
+script makes no network calls.
 
 ```sh
 node main.ts
 ```
 
-This reads `POSTS.json`, checks that it holds 1-4 post URLs with no
-duplicates or empty entries, prints the entries, and exits with
-status 0 when everything is valid.
+It reads `POSTS.json`, confirms the file lists between one and four
+post URLs with no blanks or repeats, prints them numbered with a
+total, and exits with status 0 when everything checks out. If the
+list is malformed, it explains the problem and exits non-zero instead.
